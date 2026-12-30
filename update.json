@@ -1,9 +1,9 @@
 {
-  "version": "1.0.0",
-  "package": "https://github.com/dustinle87/strategylab-toolkit/releases/download/v1.0.0/strategylab-toolkit.zip",
-  "sha256": "bca90a9502c2978c3f034365255515107248d1af2d034e3aac4e1e07d7e8b86f",
-  "signature": "IVggMhOqAIIQaIbrnVSmi0TFhcb6Pu6HwoW19q/f68UKajdpYjNQo4hgdbjizzcxl4/v8QWwOwRwPMKXE5dLBw==",
+  "version": "1.0.1",
+  "package": "https://github.com/dustinle87/strategylab-toolkit/releases/download/v1.0.1/strategylab-toolkit.zip",
+  "sha256": "27b4ff4c2ce56969f484c4d9f7f1ee5901febcb8b2f1ae6eaa80d0fb966b7840",
+  "signature": "6rOELT5k9YlKxlSYmIUTAsDQqSi2W/JcOs0WoZNYngCD3ScPi+R4xiyjoXe5unXgJNvFu7dgNWVCZZcIiy8UCw==",
   "requires": "6.1",
   "requires_php": "7.4",
-  "notes": "First release."
+  "notes": "Staff are now recognised by their @strategylab.ca account email. The emailed verification code was removed."
 }
