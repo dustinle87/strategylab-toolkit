@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Strategy Lab Toolkit
  * Description:       Small, modular site features maintained by Strategy Lab.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * Author:            Strategy Lab
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SLAB_VERSION', '1.0.0' );
+define( 'SLAB_VERSION', '1.0.1' );
 define( 'SLAB_FILE', __FILE__ );
 define( 'SLAB_DIR', __DIR__ );
 

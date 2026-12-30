@@ -8,7 +8,7 @@ return new class() extends StrategyLab\Toolkit\Module {
 	}
 
 	public function description(): string {
-		return 'Hides clutter from everyone except verified Strategy Lab staff.';
+		return 'Hides clutter from everyone except Strategy Lab staff.';
 	}
 
 	public function group(): string {

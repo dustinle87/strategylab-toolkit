@@ -6,23 +6,6 @@ defined( 'ABSPATH' ) || exit;
 /** Manage Strategy Lab Toolkit. */
 final class Cli {
 
-	/**
-	 * Verify a staff account without an email code.
-	 *
-	 * ## OPTIONS
-	 *
-	 * <user>
-	 * : User login, email or ID.
-	 */
-	public function verify( $args ) {
-		$user = ( new \WP_CLI\Fetchers\User() )->get_check( $args[0] );
-		if ( ! Access::has_staff_email( $user ) ) {
-			\WP_CLI::error( 'That account does not use a ' . Access::DOMAIN . ' address.' );
-		}
-		Access::verify( $user );
-		\WP_CLI::success( $user->user_login . ' is verified.' );
-	}
-
 	/** Print all settings as JSON. */
 	public function export() {
 		\WP_CLI::line( wp_json_encode( Settings::export(), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );

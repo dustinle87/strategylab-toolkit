@@ -3,7 +3,7 @@ namespace StrategyLab\Toolkit;
 
 defined( 'ABSPATH' ) || exit;
 
-/** Staff settings, the verification screen, and the client settings screen. */
+/** Staff settings and the client settings screen. */
 final class Admin {
 
 	const PAGE        = 'strategylab-toolkit';
@@ -13,7 +13,7 @@ final class Admin {
 	public static function init(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
-		foreach ( array( 'save', 'save_client', 'import', 'export', 'send_code', 'check_code' ) as $action ) {
+		foreach ( array( 'save', 'save_client', 'import', 'export' ) as $action ) {
 			add_action( 'admin_post_slab_' . $action, array( self::class, $action ) );
 		}
 	}
@@ -22,9 +22,6 @@ final class Admin {
 		if ( current_user_can( Access::CAP ) ) {
 			add_menu_page( 'Strategy Lab', 'Strategy Lab', Access::CAP, self::PAGE, array( self::class, 'settings_page' ), 'dashicons-admin-generic', 80 );
 			return;
-		}
-		if ( Access::has_staff_email( wp_get_current_user() ) ) {
-			add_menu_page( 'Strategy Lab', 'Strategy Lab', 'manage_options', self::PAGE, array( self::class, 'verify_page' ), 'dashicons-lock', 80 );
 		}
 		if ( current_user_can( self::CLIENT_CAP ) && self::client_modules() ) {
 			add_menu_page( 'Site options', 'Site options', self::CLIENT_CAP, self::CLIENT_PAGE, array( self::class, 'client_page' ), 'dashicons-admin-settings', 81 );
@@ -156,23 +153,6 @@ final class Admin {
 		echo '</form></div>';
 	}
 
-	public static function verify_page(): void {
-		$user = wp_get_current_user();
-		echo '<div class="wrap slab"><h1>Verify your Strategy Lab account</h1>';
-		self::notice();
-		echo '<p>We will send a 6-digit code to <strong>' . esc_html( $user->user_email ) . '</strong>. You only need to do this once on this site.</p>';
-
-		if ( get_user_meta( $user->ID, Access::CODE_META, true ) ) {
-			self::open_form( 'check_code' );
-			echo '<p><label for="slab-code">Verification code</label><br><input type="text" id="slab-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></p>';
-			submit_button( 'Verify', 'primary', 'submit', false );
-			echo '</form>';
-		}
-		self::open_form( 'send_code' );
-		submit_button( 'Email me a code', 'secondary', 'submit', false );
-		echo '</form></div>';
-	}
-
 	/* ---------- Actions ---------- */
 
 	public static function save(): void {
@@ -206,19 +186,6 @@ final class Admin {
 		}
 		Settings::import( $data );
 		self::back( 'Settings imported.' );
-	}
-
-	public static function send_code(): void {
-		self::guard( 'send_code', 'manage_options' );
-		$result = Access::send_code( wp_get_current_user() );
-		is_wp_error( $result ) ? self::back( $result->get_error_message(), true ) : self::back( 'Code sent. Check your inbox.' );
-	}
-
-	public static function check_code(): void {
-		self::guard( 'check_code', 'manage_options' );
-		$code   = isset( $_POST['code'] ) && is_string( $_POST['code'] ) ? sanitize_text_field( wp_unslash( $_POST['code'] ) ) : '';
-		$result = Access::check_code( wp_get_current_user(), $code );
-		is_wp_error( $result ) ? self::back( $result->get_error_message(), true ) : self::back( 'You are verified.' );
 	}
 
 	/* ---------- Helpers ---------- */

@@ -53,14 +53,14 @@ return new class() extends StrategyLab\Toolkit\Module {
 
 ## Ai thấy gì
 
-| | Nhân viên đã xác thực | Khách |
+| | Nhân viên Strategy Lab | Khách |
 |---|---|---|
 | Menu **Strategy Lab** | Có | Không |
 | Menu **Site options** (chỉ các ô `'client' => true`) | Không, đã có trong menu chính | Có |
 
-Nhân viên là tài khoản Administrator có email `@strategylab.ca` và đã nhập mã gửi tới email đó. Mỗi site chỉ cần làm một lần; đổi email thì xác thực lại. Trong code, dùng `current_user_can( 'slab_manage' )`.
+Nhân viên là tài khoản Administrator có email đuôi `@strategylab.ca`. Không cần xác thực thêm. Trong code, dùng `current_user_can( 'slab_manage' )`.
 
-Site không gửi được email: `wp slab verify <user>`.
+Administrator nào cũng có thể tạo tài khoản với đuôi email này, nên đừng lưu mật khẩu hay API key bí mật trong cài đặt của module.
 
 ## Cài đặt chung cho mọi site
 
